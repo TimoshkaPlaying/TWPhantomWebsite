@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }} - Магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico?v=1">
+  <link rel="stylesheet" href="/static/styles.css?v=20260324a">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__wrap">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="/img/server-icon.png" alt="Logo">
+        <span>PHANTOMWORLD</span>
+      </a>
+      <nav class="menu">
+        <a href="/">Магазин</a>
+        <a href="/rules">Правила</a>
+        <a href="/privileges">Привилегии</a>
+        <a href="/forum">Форум</a>
+      </nav>
+      <div class="top-actions">
+        <a class="play-btn" href="#shop">Играть</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-image {% if hero_image %}hero-image--bg{% endif %}" {% if hero_image %}style="--hero-image: url('{{ hero_image }}')" {% endif %}>
+    <div class="hero-phantom-wrap">
+      <img class="hero-phantom" src="/img/phantom2.gif?v=6" alt="Phantom">
+    </div>
+    <div class="hero-overlay-panel">
+      <div class="hero-overlay-panel__text">
+        <h1>Легендарные донат-привилегии</h1>
+        <p>Покупай наборы в пару кликов и получай автоматическую выдачу через плагин.</p>
+        <a href="#shop" class="hero__button">Открыть магазин</a>
+      </div>
+      <div id="server-widget" class="server-widget">
+        <div class="server-widget__label">Сервер</div>
+        <div class="server-widget__ip-row">
+          <button id="server-ip" class="server-widget__value" type="button">mc.phantomworld.ru</button>
+          <button id="copy-ip-btn" class="server-widget__copy" type="button" aria-label="Скопировать IP">⧉</button>
+        </div>
+        <div id="server-online" class="server-widget__online">Онлайн: 0/200</div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container page">
+    <section id="recent-purchases-section" class="catalog recent-purchases" hidden>
+      <div class="section-head">
+        <h2>Последние покупки</h2>
+      </div>
+      <div id="recent-purchases" class="recent-grid"></div>
+    </section>
+
+    <section class="catalog rillik-catalog">
+      <div class="section-head">
+        <h2>Покупка Рилликов</h2>
+      </div>
+      <div class="rillik">
+        <div class="rillik__media">
+          <img src="/img/rilliks2.png" alt="Риллики">
+        </div>
+        <div class="rillik__center">
+          <div class="rillik__subtitle">Количество рилликов</div>
+          <div class="rillik__range-head">
+            <span id="rillik-pack">1000</span>
+            <span id="rillik-range-hint">6000</span>
+          </div>
+          <input id="rillik-range" type="range" min="0" max="0" step="1" value="0">
+          <div class="rillik__range-ticks"></div>
+          <div class="rillik__stats">
+            <div class="rillik__stat">
+              <span>Отдаете</span>
+              <strong id="rillik-price">500 ₽</strong>
+            </div>
+            <div class="rillik__stat">
+              <span>Получаете</span>
+              <strong id="rillik-amount">500R</strong>
+            </div>
+          </div>
+        </div>
+        <div class="rillik__cta">
+          <button id="rillik-buy" type="button">
+            Приобрести риллики
+          </button>
+          <p>
+            Совершая оплату, вы соглашаетесь<br>
+            со всеми условиями <a href="/terms">пользовательского соглашения</a><br>
+            а также с <a href="/privacy">Политикой обработки персональных данных</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="catalog">
+      <div id="section-links" class="section-links"></div>
+      <div class="section-head">
+        <h2>Магазин сервера</h2>
+      </div>
+      <div id="products" class="shop-content"></div>
+    </section>
+  </main>
+
+  <div id="order-modal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog">
+      <button class="modal__close" type="button" data-close-modal>×</button>
+      <h3>Подтверждение заказа</h3>
+      <div class="order-confirm">
+        <div class="order-confirm__row"><span>Товар:</span> <strong id="modal-product-title">—</strong></div>
+        <div class="order-confirm__row"><span>Сумма:</span> <strong id="modal-product-price">—</strong></div>
+        <div class="order-confirm__row"><span>Выдача:</span> <strong>автоматическая через плагин</strong></div>
+      </div>
+      <p id="modal-product-meta"></p>
+      <form id="order-form">
+        <input type="hidden" id="modal-product-id">
+        <label>Ник в Minecraft
+          <input type="text" id="nickname" placeholder="Player_123" minlength="3" maxlength="16" required>
+        </label>
+        <label>Email
+          <input type="email" id="email" placeholder="mail@example.com" required>
+        </label>
+        <label class="checkline">
+          <input type="checkbox" id="order-accept" required>
+          Подтверждаю корректность ника и согласен с правилами магазина
+        </label>
+        <button type="submit">Перейти к оплате</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <h3>PHANTOMWORLD</h3>
+        <p>Официальный магазин сервера с автоматической выдачей через плагин.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="/">Магазин</a>
+        <a href="/rules">Правила</a>
+        <a href="/privileges">Привилегии</a>
+        <a href="/forum">Форум</a>
+      </div>
+      <div>
+        <h4>Помощь</h4>
+        <a href="/forum">Поддержка</a>
+        <a href="/rules">Что запрещено</a>
+      </div>
+      <div>
+        <h4>Сервер</h4>
+        <p class="footer-ip" data-copy-ip data-ip="mc.phantomworld.ru" title="Нажми, чтобы скопировать">IP: mc.phantomworld.ru</p>
+        <p>Версия: 1.16+</p>
+      </div>
+    </div>
+    <div class="footer__bottom">© {{ app_name }}. Все права защищены.</div>
+  </footer>
+  <script src="/static/site.js?v=20260324a"></script>
+  <script src="/static/app.js?v=20260322w"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ app_name }} - Форум</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/img/favicon.ico?v=1">
+  <link rel="stylesheet" href="/static/styles.css?v=20260324d">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__wrap">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="/img/server-icon.png" alt="Logo">
+        <span>PHANTOMWORLD</span>
+      </a>
+      <nav class="menu">
+        <a href="/">Магазин</a>
+        <a href="/rules">Правила</a>
+        <a href="/privileges">Привилегии</a>
+        <a href="/forum">Форум</a>
+      </nav>
+      <div class="top-actions">
+        <button id="forum-account-btn" class="play-btn forum-account-btn" type="button">Аккаунт</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="catalog forum-page">
+      <div class="forum-head">
+        <h2>Форум проекта</h2>
+        <button id="forum-create-btn" type="button" class="admin-btn">Создать заявку</button>
+      </div>
+
+      <div class="forum-layout">
+        <aside class="forum-sidebar">
+          <h3>Разделы</h3>
+          <div id="forum-sections"></div>
+        </aside>
+
+        <section class="forum-tickets">
+          <div class="forum-tickets__head">
+            <h3 id="forum-list-title">Все заявки</h3>
+            <select id="forum-status-filter">
+              <option value="all">Все теги</option>
+            </select>
+          </div>
+          <div id="forum-tickets-list" class="forum-ticket-list"></div>
+        </section>
+
+        <section id="forum-right-panel" class="forum-right"></section>
+      </div>
+    </section>
+  </main>
+
+  <div id="forum-auth-modal" class="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-forum-auth-close></div>
+    <div class="modal__dialog forum-auth-dialog">
+      <button class="modal__close" type="button" data-forum-auth-close>×</button>
+      <h3>Аккаунт форума</h3>
+      <div class="forum-auth-tabs">
+        <button type="button" class="forum-auth-tab active" data-auth-mode="login">Вход</button>
+        <button type="button" class="forum-auth-tab" data-auth-mode="register">Регистрация</button>
+      </div>
+      <form id="forum-auth-form">
+        <label>Ник
+          <input type="text" id="forum-auth-username" minlength="3" maxlength="32" required>
+        </label>
+        <label>Пароль
+          <input type="password" id="forum-auth-password" minlength="4" maxlength="128" required>
+        </label>
+        <button type="submit">Продолжить</button>
+      </form>
+      <button id="forum-logout-btn" type="button" class="admin-btn admin-btn--ghost forum-hidden">Выйти из аккаунта</button>
+      <p class="forum-auth-help">Для модераторов роль назначается в админ-панели сайта.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <h3>PHANTOMWORLD</h3>
+        <p>Официальный магазин сервера с автоматической выдачей через плагин.</p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <a href="/">Магазин</a>
+        <a href="/rules">Правила</a>
+        <a href="/privileges">Привилегии</a>
+        <a href="/forum">Форум</a>
+      </div>
+      <div>
+        <h4>Помощь</h4>
+        <a href="/forum">Поддержка</a>
+        <a href="/rules">Что запрещено</a>
+      </div>
+      <div>
+        <h4>Сервер</h4>
+        <p class="footer-ip" data-copy-ip data-ip="mc.phantomworld.ru" title="Нажми, чтобы скопировать">IP: mc.phantomworld.ru</p>
+        <p>Версия: 1.16+</p>
+      </div>
+    </div>
+    <div class="footer__bottom">© {{ app_name }}. Все права защищены.</div>
+  </footer>
+
+  <script src="/static/site.js?v=20260324a"></script>
+  <script src="/static/forum.js?v=20260324c"></script>
+</body>
+</html>
